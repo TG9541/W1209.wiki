@@ -1,13 +1,18 @@
 # W1209 NTC Sensor
 
-NTC sensors are cheap and highly sensitive but also [very inaccurate](http://eecs.oregonstate.edu/education/docs/datasheets/10kThermistor.pdf):
+NTC sensors are cheap and highly sensitive but there are many different sensors with the same R25 rating, and very different characteristics, and accuracy. A good example are the datasheets of the [EPCOS B57164](http://eecs.oregonstate.edu/education/docs/datasheets/10kThermistor.pdf), and the [Vishay NTCLE100E3](https://cdn.sparkfun.com/datasheets/Sensors/Temp/ntcle100.pdf) thermistors. 
+
+Chinese vendors probably won't tell you which NTC sensor they use. In most cases they won't even know it.
+
+EPCOS doesn't promise much in terms of accuracy:  
+
 ![ntc_epcos_b57164](https://user-images.githubusercontent.com/5466977/29013013-1f501d7e-7b40-11e7-9dc2-edbe6f0da040.png)
 
 Of course, the STM8 ADC also adds error. Due to the input circuit used, between 30°C and 40°C the ADC W1209 has a delta of just 70 digits (about 0.14°K per digit). There is a lot of noise on the ADC, much more than a digit, which, through averaging, works to our advantage, and detecting relative changes much smaller than 0.1°K is possible. However, you can never know whether the change is due to the ADC, power supply noise, or a real temperature change.
 
-The best you can hope for is reproducibility of the NTC resistance at a temperature. The only way to get anything like accuracy from an NTC sensor is to compare the readout with a reference, and store it. If the intension is to build an chicken egg incubator then a clinical thermometer is a good reference.
+The best you can hope for is reproducibility of the NTC resistance at a certain temperature. The only way to get anything like accuracy from an NTC sensor is to compare the readout with a reference, and store it. If the intension is to build an chicken egg incubator then a clinical thermometer is a good reference. On the bright side, I compared a number of temperature sensors that came with different thermostat boards (W1209, W1701), and they all gave readings within a 0.2°K range at room temperature. However, I also have a thermometer that's 1.7°K off at 20°C!
 
-As a starting point, the following table was compiled using two W1209 boards and a trimmer. It shows low-pass-filtered ADC digits from a 1st W1209, displayed temperature (°C) from a 2nd W1209. The values were acquired with a 10k, and a 50k trimmer, the program below, and a multimeter.
+As a starting point, the following table was compiled using two W1209 boards and a trimmer. It shows low-pass-filtered ADC digits from a 1st W1209, displayed temperature (°C) from a 2nd W1209. The values were acquired with a 10k, and a 50k trimmer, the program below, and a multimeter. 
 
 Note that the resistance values do **not** match those of the 10k EPCOS NTC B57164K0103K000-2904 referenced above!
 
