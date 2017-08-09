@@ -2,11 +2,11 @@
 
 NTC sensors are cheap and highly sensitive but there are many different sensors with the same R25 rating, and very different characteristics, and accuracy. A good example are the datasheets of the [EPCOS B57164](http://eecs.oregonstate.edu/education/docs/datasheets/10kThermistor.pdf), and the [Vishay NTCLE100E3](https://cdn.sparkfun.com/datasheets/Sensors/Temp/ntcle100.pdf) thermistors. 
 
-Chinese vendors probably won't tell you which NTC sensor they use. In most cases they won't even know it.
-
 EPCOS doesn't promise much in terms of accuracy:  
 
 ![ntc_epcos_b57164](https://user-images.githubusercontent.com/5466977/29013013-1f501d7e-7b40-11e7-9dc2-edbe6f0da040.png)
+
+Chinese vendors probably won't tell you which NTC sensor they use. In most cases they won't even know it. A search for NTC 10K on AliExpress reveals the type MF52AT, which again point to datasheets that look like [this](https://www.nikhef.nl/pub/experiments/bfys/lhcb/outerTracker/Electronics/CTRL-Box/NTC-100k/PDF_Standardized.pdf). The `R=f(temperature)` is at least similar to the `temperature=f(R)` function programmed into an off-the-shelf W1209 (the error at 50°C is about 3%).
 
 Of course, the STM8 ADC also adds error. Due to the input circuit used, between 30°C and 40°C the ADC W1209 has a delta of just 70 digits (about 0.14°K per digit). There is a lot of noise on the ADC, much more than a digit, which, through averaging, works to our advantage, and detecting relative changes much smaller than 0.1°K is possible. However, you can never know whether the change is due to the ADC, power supply noise, or a real temperature change.
 
