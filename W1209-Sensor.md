@@ -16,6 +16,8 @@ The takeaway is this:
 * adjusting (calibration) mitigates some of the error
 * **never ever use the W1209 for anything that you don't want to go wrong!**
 
+Refer to the [measure.fs](https://github.com/TG9541/W1209/blob/master/measure.fs) example implementation for filtering, adjusting/scaling, and dealing with noise.
+
 ## W1209 NTC Sensor
 
 NTC sensors are cheap and highly sensitive but there are many different sensors with the same R25 rating, and very different characteristics, and accuracy. A good example are the datasheets of the [EPCOS B57164](http://eecs.oregonstate.edu/education/docs/datasheets/10kThermistor.pdf), and the [Vishay NTCLE100E3](https://cdn.sparkfun.com/datasheets/Sensors/Temp/ntcle100.pdf) thermistors. 
