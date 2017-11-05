@@ -1,4 +1,22 @@
-# W1209 NTC Sensor
+## W1209 Sensor Input
+
+The W1209 sensor input consists of a ratiometric setup: the resistance of a resistive sensor is compared with a reference resistor of 20K (likely 1%). The implementation is simply a voltage divider using the 5V supply voltage. The STM8S 10bit ADC measures the ratio by using the same supply voltage as a reference, and hence drift of the supply voltage doesn't influence the measured ratio.
+
+However, the following properties should be kept in mind:
+* the setup doesn't measure resistance, but a ratio
+* the resolution (resistance-change / digits) is best when the sensor resistance matches the reference resistor
+* resolution is best around 0°C
+* there are many sources of error (sensor/reference resistor tolerance, ADC error (offset, linearity, missing digits)
+* expect 13 digits between 90°C and 100°C, and 10 digits between 100°C and 110°C.
+* expect the total unadjusted error of the ADC to be up to 4 digits
+* expect noise to be > +/-10 digits
+
+The takeaway is this:
+* noise can be turned into resolution by low pass filtering, but not into accuracy
+* adjusting (calibration) mitigates some of the error
+* **never ever use the W1209 for anything that you don't want to go wrong!**
+
+## W1209 NTC Sensor
 
 NTC sensors are cheap and highly sensitive but there are many different sensors with the same R25 rating, and very different characteristics, and accuracy. A good example are the datasheets of the [EPCOS B57164](http://eecs.oregonstate.edu/education/docs/datasheets/10kThermistor.pdf), and the [Vishay NTCLE100E3](https://cdn.sparkfun.com/datasheets/Sensors/Temp/ntcle100.pdf) thermistors. 
 
