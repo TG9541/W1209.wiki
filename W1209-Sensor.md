@@ -2,6 +2,8 @@
 
 The W1209 sensor input consists of a ratiometric setup: the resistance of a resistive sensor is compared with a reference resistor of 20K (likely 1%). The implementation is simply a voltage divider using the 5V supply voltage. The STM8S 10bit ADC measures the ratio by using the same supply voltage as a reference, and hence drift of the supply voltage doesn't influence the measured ratio.
 
+**Note**: there was a report about a hardware variant with a 5k reference sensor. Please refer to [issue #17](https://github.com/TG9541/W1209/issues/17)!
+
 However, the following properties should be kept in mind:
 * the setup doesn't measure resistance, but a ratio
 * the resolution (resistance-change / digits) is best when the sensor resistance matches the reference resistor
