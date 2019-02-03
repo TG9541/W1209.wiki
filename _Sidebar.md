@@ -6,4 +6,5 @@
 * [[W1209 Software]]
    * [[Programming with STM8 eForth]]
    * [[Software Overview]]
+   * [[A cooling thermostat]]
    * [[Scripted Programming]]
